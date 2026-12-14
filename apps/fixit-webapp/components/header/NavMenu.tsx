@@ -4,7 +4,7 @@ import Link from "next/link"
 import { Menu } from "lucide-react";
 import { cn } from "cn";
 import { usePathname } from "next/navigation";
-import { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -47,3 +47,10 @@ export default function NavMenu({className}: {className?: string}) {
     )
 }
 
+export function MobileNav({className}: {className?: string}) {
+  return (
+    <Button variant="outline" size="icon" className={className}>
+      <Menu />
+    </Button>
+  )
+}

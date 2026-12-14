@@ -1,16 +1,13 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Inter } from "next/font/google";
-import Image from "next/image"
-import Link from "next/link"
 import "./globals.css";
 import { cn } from "cn";
 import { Toaster } from "@/components/ui/toast"
 import { TooltipProvider } from "@/components/ui/tooltip"
-import { ArrowDown } from "lucide-react";
-import { Button } from "@/components/ui/button";
 
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import NavMenu from "@/components/NavMenu";
+
+import AppBase from "./appbase";
+import { SidebarProvider } from "@/components/ui/sidebar";
 const inter = Inter({subsets:['latin'],variable:'--font-sans'});
 
 const geistSans = Geist({
@@ -32,54 +29,19 @@ export const metadata: Metadata = {
 
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
-  
   return (
     <html
       lang="en"
       className={cn("h-full", "antialiased", geistSans.variable, geistMono.variable, "font-sans", inter.variable)}
     >
       <body className="min-h-full flex flex-col">
-        <header className="h-14 md:h-16 px-0 md:px-4 border-b border-border sticky top-0 z-40 opacity-100 bg-surface">
-          <div className="max-w-content mx-auto px-4 md:px-6 flex items-center justify-between gap-4 h-full">
-                <Link href="/" className="flex items-center gap-1 shrink-0">
-                  <Image
-                    src={"/logo.svg"}
-                    alt="logo"
-                    width={32}
-                    height={32}
-                    className="size-8 rounded-lg grid place-items-center"
-                  />
-                  <p className="text-lg font-bold gap-2.5">FixIt</p>
-                </Link>
-                
-            <NavMenu className="hidden md:block"/>
-            <div className="flex items-center gap-1">
-              <Button
-                variant="outline"
-                className="h-10 pl-1 pr-1 md:pr-2 gap-2.5"
-                render={<div />}
-              >
-                <Avatar>
-                  <AvatarImage src="/avatar_example.svg" className="size-8 rounded-full text-[13px] font-semibold" />
-                  <AvatarFallback>?</AvatarFallback>
-                </Avatar>
-                <div className="hidden md:flex flex-col gap-0.5 text-left">
-                  <p className="text-sm font-semibold leading-4">Name</p>
-                  <p className="text-xs text-muted leading-4">Role</p>
-                </div>
-                <ArrowDown className="hidden md:block" />
-              </Button>
-            
-          </div>
-          </div>
-        </header>  
-         
-        <div className="w-full max-w-content mx-auto px-4 md:px-6 ">
-          {children}
-        </div>
-        <footer>
-
-        </footer>
+        <TooltipProvider>
+          <SidebarProvider>
+            <AppBase>
+              {children}
+            </AppBase>
+          </SidebarProvider>
+        </TooltipProvider>
       </body>
     </html>
   );
