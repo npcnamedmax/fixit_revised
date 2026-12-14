@@ -8,6 +8,7 @@ import { TooltipProvider } from "@/components/ui/tooltip"
 
 import AppBase from "./appbase";
 import { SidebarProvider } from "@/components/ui/sidebar";
+import { MobileNavSidebarMenu } from "@/components/header/NavMenu";
 const inter = Inter({subsets:['latin'],variable:'--font-sans'});
 
 const geistSans = Geist({
@@ -34,9 +35,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={cn("h-full", "antialiased", geistSans.variable, geistMono.variable, "font-sans", inter.variable)}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="w-full">
         <TooltipProvider>
           <SidebarProvider>
+            <MobileNavSidebarMenu />
             <AppBase>
               {children}
             </AppBase>

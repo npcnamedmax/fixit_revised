@@ -1,10 +1,12 @@
+import { getCssVariable } from "@/lib/utils";
 import * as React from "react"
 
-const MOBILE_BREAKPOINT = 768
+
+const MOBILE_BREAKPOINT = Number(getCssVariable('--breakpoint-md').slice(0,-2)); //get from globals.css
 
 export function useIsMobile() {
   const [isMobile, setIsMobile] = React.useState<boolean | undefined>(undefined)
-
+  
   React.useEffect(() => {
     const mql = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT - 1}px)`)
     const onChange = () => {

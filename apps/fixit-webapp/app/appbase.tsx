@@ -1,14 +1,14 @@
-import NavMenu, { MobileNav } from "@/components/header/NavMenu";
+import NavMenu, { MobileNavSidebarButton } from "@/components/header/NavMenu";
 import ProfileButton from "@/components/header/ProfileButton";
 import Image from "next/image";
 import Link from "next/link";
 
 export default function AppBase({children}: {children?: React.ReactNode}) {
     return (
-        <>
+        <div className="min-h-full flex flex-col w-full">
             <header className="h-14 md:h-16 px-0 md:px-4 border-b border-border sticky top-0 z-40 opacity-100 bg-surface">
                 <div className="max-w-content mx-auto px-4 md:px-6 flex items-center justify-between gap-4 h-full">
-                    <MobileNav className="md:hidden" />
+                    <MobileNavSidebarButton className="md:hidden" />
                     <Link href="/" className="flex items-center gap-1 shrink-0">
                         <Image
                             src={"/logo.svg"}
@@ -27,12 +27,12 @@ export default function AppBase({children}: {children?: React.ReactNode}) {
                 </div>
             </header>
 
-            <div className="w-full max-w-content mx-auto px-4 md:px-6 ">
+            <div className="w-full max-w-content mx-auto ">
                 {children}
             </div>
             <footer>
 
             </footer>
-        </>
+        </div>
     )
 }
