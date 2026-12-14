@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { Menu, Plus } from "lucide-react";
+import { IterationCcw, Menu, Plus } from "lucide-react";
 import { cn } from "cn";
 import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
@@ -14,6 +14,9 @@ import {
   SidebarGroupContent,
   SidebarGroupLabel,
   SidebarHeader,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
   SidebarTrigger,
   useSidebar,
 } from "@/components/ui/sidebar"
@@ -64,16 +67,19 @@ export function MobileNavSidebarButton({ className }: { className?: string }) {
 }
 
 export function MobileNavSidebarMenu() {
+  const pathName = usePathname();
   return (
-    <Sidebar>
-      <SidebarHeader>Menu</SidebarHeader>
+    <Sidebar className="p-2.5">
+      <SidebarHeader className="font-bold text-2xl select-none m-auto">Menu</SidebarHeader>
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel>Application</SidebarGroupLabel>
-          <SidebarGroupAction>
-            <Plus /> <span className="sr-only">Add Project</span>
-          </SidebarGroupAction>
-          <SidebarGroupContent></SidebarGroupContent>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {navItems.map((item) => (
+                <SidebarMenuItem key={item.href}><SidebarMenuButton render={<Link href={item.href} className={cn("h-10 px-3 rounded-lg text-sm font-medium text-subtle hover:bg-gray-100", (pathName === item.href) ? "bg-primary-wash text-primary-hover font-semibold" : "")}>{item.name}</Link>}></SidebarMenuButton></SidebarMenuItem>
+              ))}
+            </SidebarMenu>
+          </SidebarGroupContent>
         </SidebarGroup>
         <SidebarGroup />
       </SidebarContent>
