@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { IterationCcw, Menu, Plus } from "lucide-react";
+import { IterationCcw, Menu, Plus, SquareChevronLeft } from "lucide-react";
 import { cn } from "cn";
 import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
@@ -70,7 +70,12 @@ export function MobileNavSidebarMenu() {
   const pathName = usePathname();
   return (
     <Sidebar className="p-2.5">
-      <SidebarHeader className="font-bold text-2xl select-none m-auto">Menu</SidebarHeader>
+      <SidebarHeader className="font-bold text-2xl select-none w-full flex flex-row">
+        <SidebarTrigger render={<Button variant="outline" size="icon">
+          <SquareChevronLeft  />
+        </Button>} />
+        <div className="flex-1 shrink-0"><p className="text-center">Menu</p></div>  
+      </SidebarHeader>
       <SidebarContent>
         <SidebarGroup>
           <SidebarGroupContent>
