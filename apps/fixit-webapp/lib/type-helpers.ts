@@ -1,0 +1,1 @@
+export type ArrayOrSingle<T> = T | Array<T>;
