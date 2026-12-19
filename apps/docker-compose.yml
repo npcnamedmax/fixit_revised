@@ -1,0 +1,22 @@
+
+services:
+  next-app:
+    container_name: fixit-webapp
+    build:
+      context: ./fixit-webapp
+      dockerfile: dev.Dockerfile
+    env_file:
+      - ./.env.development.local
+    restart: always
+    ports:
+      - 3000:3000
+    networks:
+      - fixit-webapp-network
+
+  # Add more containers below (nginx, postgres, etc.)
+
+# Define a network, which allows containers to communicate
+# with each other, by using their container name as a hostname
+networks:
+  fixit-webapp-network:
+    
