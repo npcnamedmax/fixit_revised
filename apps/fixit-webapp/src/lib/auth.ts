@@ -2,6 +2,13 @@ import { cache } from 'react'
 import { cookies } from 'next/headers'
 import { Roles } from './permissions'
 
+
+
+import { betterAuth } from "better-auth";
+export const auth = betterAuth({
+  //...
+});
+
 export const getCurrentUser = async () => {
     return Roles.Coordinator;
 }
