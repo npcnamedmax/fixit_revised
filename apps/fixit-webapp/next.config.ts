@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
     agentFeedback: true,
   },
   allowedDevOrigins: ['127.0.0.1'],
-  output: "export",
+  output: undefined,
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
