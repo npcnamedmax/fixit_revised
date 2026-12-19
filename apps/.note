@@ -1,0 +1,13 @@
+To run, use docker compose up for initial container creation/continue running created containers.
+To stop, use docker compose down
+To replace with new containers after code changes, run docker compose up --build --optional-service-name-if-only-chg-one-service
+
+1. Note that NEXT_PUBLIC_* vars are baked into output JS bundle, so they need to be available
+at build time, and are not safe. Other vars are only referenced by NextJS using process.env, 
+so they only need to be available during runtime.
+
+2. For Dockerfile, ARG vars are only available at build time, ENV vars are available in the container even when running.
+However for ARG and ENV vars, they're baked into the image metadata when image is built, so they allow you to "build" different
+ver of images with different build/run time env vars, but value is viewable in image metadata (not private). So the correct way
+is to pass runtime env vars at docker-compose, not in Dockerfile
+
