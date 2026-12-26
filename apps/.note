@@ -11,3 +11,4 @@ However for ARG and ENV vars, they're baked into the image metadata when image i
 ver of images with different build/run time env vars, but value is viewable in image metadata (not private). So the correct way
 is to pass runtime env vars at docker-compose, not in Dockerfile
 
+3. If want to remove everything related to a docker compose project, do ```docker compose down -v --rmi all --remove-orphans```, removes ***containers, networks, volumes and images***
